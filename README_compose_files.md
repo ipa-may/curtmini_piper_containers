@@ -62,7 +62,8 @@ See [Compose services](README_compose_service.md) for the service names and role
 
 Use one middleware overlay, matching `RMW`: `compose.cyclonedds.yaml` or
 `compose.zenoh.yaml`. The GUI overlay includes application settings for `DISPLAY`,
-the X11 socket, and `/dev/dri`. It enables the Gazebo window and passes world,
+the X11 socket, and `/dev/dri`. It enables the Gazebo window, unless
+`HEADLESS=true`, and passes world,
 and lidar settings. Initial pose comes from the simulator's `config/initial_state.yaml`. RViz defaults to hardware rendering; use
 `LIBGL_ALWAYS_SOFTWARE=1` for its software-rendering fallback.
 

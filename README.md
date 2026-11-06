@@ -322,14 +322,16 @@ SIM_WORLD=curtmini_piper_map docker compose \
 ```
 
 For local sources, insert `-f compose.workspace.yaml` before the GUI overlay
-after building the workspace. Omit the GUI overlay and name only `gz-sim` for
-headless operation. Use `compose.zenoh.yaml` and `RMW=zenoh` for Zenoh.
+after building the workspace. Set `HEADLESS=true` to keep the GUI overlay (and
+RViz) while Gazebo runs without its window, or omit the overlay and name only
+`gz-sim` for fully headless operation. Use `compose.zenoh.yaml` and `RMW=zenoh` for Zenoh.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `SIM_WORLD` | `curtmini_piper` | Packaged world name |
 | `SIM_USE_HOKUYO` | `true` | Enable simulated Hokuyo and `/scan` |
 | `SIM_USE_CAMERAS` | `true` | Enable the two simulated RGBD cameras and IMUs |
+| `HEADLESS` | `false` | With `compose.gui.yaml`, run Gazebo without its window |
 
 Set the starting base pose and arm joints in the simulator's
 `config/initial_state.yaml`. Set arm, TCP, lidar, and camera mounts in

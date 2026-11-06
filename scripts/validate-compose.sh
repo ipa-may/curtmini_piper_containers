@@ -24,6 +24,9 @@ for distro in ("jazzy",):
                                RMW=rmw, DISPLAY=":0")
                     env.pop("CURTMINI_PIPER_TOOLS_SSH_AUTH", None)
                     env.pop("CURTMINI_PIPER_IMAGE_SOURCE", None)
+                    env.pop("HEADLESS", None)
+                    if custom:
+                        env["HEADLESS"] = "true"
                     for key, (_, _, value) in settings.items():
                         env.pop(key, None)
                         if custom:
@@ -42,6 +45,8 @@ for distro in ("jazzy",):
                     expected = [f"gui:={str(gui).lower()}", "use_rviz:=false"]
                     expected += [f"{arg}:={override if custom else default}"
                                  for arg, default, override in settings.values()]
+                    if gui:
+                        expected.append(f"headless:={str(custom).lower()}")
                     for argument in expected:
                         if argument not in sim["command"]:
                             raise SystemExit(f"Missing {argument}: {command}")
